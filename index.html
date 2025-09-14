@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let pwd = document.getElementById("pwd").value;
+
+            if (name.trim() === "") {
+                alert("Name cannot be empty");
+                return false;
+            }
+   
+            if (roll <= 0) {
+                alert("Enter a valid Roll No");
+                return false;
+            }
+
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                alert("Enter a valid email address");
+                return false;
+            }
+
+            if (mobile.length !== 10) {
+                alert("Mobile number must be 10 digits");
+                return false;
+            }
+
+            let pwdPattern = /^(?=.*[0-9])(?=.*[A-Z]).{6,}$/;
+            if (!pwd.match(pwdPattern)) {
+                alert("Password must be at least 6 characters, include a number and an uppercase letter");
+                return false;
+            }
+
+            return true; 
+        }
+    </script>
+</head>
+<body>
+<h3 style="text-align:center;">LOGIN FORM</h3>
+<br><br>
+<form action="submit.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+    <br><br>
+
+    <label for="roll">Roll No:</label>
+    <input type="number" id="roll" name="roll" required>
+    <br><br>
+
+    <label for="fname">Father's Name:</label>
+    <input type="text" id="fname" name="fname" required>
+    <br><br>
+
+    <label for="date">Date Of Birth:</label>
+    <input type="date" id="date" name="date" required>
+    <br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <br><br>
+
+    <label for="mobile">Mobile Number:</label>
+    <input type="number" id="mobile" name="mobile" required>
+    <br><br>
+
+    <label for="pwd">Password:</label>
+    <input type="password" id="pwd" name="pwd" required>
+    <br><br>
+
+    <label for="city">City:</label>
+    <select id="city" name="city" required>
+        <option value="">--Select--</option>
+        <option value="kpm">Kanchipuram</option>
+        <option value="chennai">Chennai</option>
+        <option value="trichy">Trichy</option>
+        <option value="coimbatore">Coimbatore</option>
+        <option value="vellore">Vellore</option>
+        <option value="madurai">Madurai</option>
+        <option value="palani">Palani</option>
+        <option value="kerala">Kerala</option>
+        <option value="thirunelveli">Thirunelveli</option>
+    </select>
+    <br><br>
+
+    <label>Gender:</label>
+    <input type="radio" name="gender" value="female" required>Female
+    <input type="radio" name="gender" value="male">Male
+    <br><br>
+
+    <label>Department:</label>
+    <input type="checkbox" name="dept[]" value="CSE">CSE
+	<input type="checkbox" name="dept[]" value="CSA">CSA
+    <input type="checkbox" name="dept[]" value="MECH">MECH
+    <input type="checkbox" name="dept[]" value="IT">IT
+    <input type="checkbox" name="dept[]" value="CIVIL">CIVIL
+    <input type="checkbox" name="dept[]" value="ECE">ECE
+    <br><br>
+
+    <label for="course">Course:</label>
+    <select id="course" name="course" required>
+        <option value="">--Select--</option>
+        <option value="BBA">BBA</option>
+        <option value="BCA">BCA</option>
+        <option value="MCA">MCA</option>
+        <option value="MBA">MBA</option>
+        <option value="BTECH">BTECH</option>
+        <option value="MTECH">MTECH</option>
+        <option value="ENGINEERING">ENGINEERING</option>
+    </select>
+    <br><br>
+
+    <label for="img">Upload recent photo:</label>
+    <input type="file" id="img" name="img" required>
+    <br><br>
+
+    <input type="submit" value="SUBMIT">
+</form>
+</body>
+</html>
